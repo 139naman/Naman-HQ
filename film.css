@@ -1,0 +1,5 @@
+.still{display:block;background-image:url("media/frames.png");background-size:202% 303%;background-position:var(--x,.5%) var(--y,.5%)}
+[data-frame="1"],[data-frame="3"],[data-frame="5"]{--x:99.5%}
+[data-frame="2"],[data-frame="3"]{--y:50%}
+[data-frame="4"],[data-frame="5"]{--y:99.5%}
+.frames i:not(.still),.photo:not(.still){background-position:center;background-size:cover}

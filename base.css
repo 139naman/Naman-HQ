@@ -1,0 +1,104 @@
+﻿*{box-sizing:border-box}
+:root{--hand:Arial,sans-serif;color:#142841;font:16px Arial,sans-serif}
+body{position:relative;margin:0;min-height:100svh;display:flex;flex-direction:column;background:#efacbc}
+canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+a{color:inherit;text-decoration:none}
+.skip{position:absolute;top:-100px}.skip:focus{top:0}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:clamp(20px,3vw,44px) 5%}
+.logo,.hello{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo{font-size:24px;letter-spacing:-1.3px}
+.contact{display:flex;align-items:center;gap:clamp(14px,2vw,28px);font-size:15px;font-weight:700}
+.contact svg{display:block;width:23px;height:23px;fill:currentColor}
+.contact a[title]{padding:6px;margin:-6px;border-radius:9px}
+.contact a[title]:hover{background:#ffffff50}
+.resume{white-space:nowrap}
+.scene-controls{display:flex;gap:6px;flex-wrap:wrap}
+.scene-controls button{background:#24233edb;border-color:#ffffff70;padding:8px 10px}
+.scene-controls button:hover{background:#424065}
+.music,#music-toggle{display:flex;align-items:center;gap:7px}
+.music{background:#24233edb;border:1px solid #ffffff70;border-radius:22px}
+.scene-controls #music-toggle{border:none;background:transparent}
+.music:hover{background:#424065}
+#volume{width:76px;accent-color:#ffcfab;margin:0 12px 0 0;padding:0}
+.equalizer{display:flex;align-items:center;gap:2px;height:13px;color:#ffcfab}
+.equalizer i{width:2px;height:7px;background:currentColor}
+.equalizer i:nth-child(2){height:13px;animation-delay:-.4s}
+.equalizer i:nth-child(3){height:10px;animation-delay:-.2s}
+.equalizer i:last-child{height:5px;animation-delay:-.6s}
+@media(prefers-reduced-motion:no-preference){
+  .playing .equalizer i{animation-name:beat;animation-duration:.48s;animation-iteration-count:infinite;animation-direction:alternate}
+  @keyframes beat{from{transform:scaleY(.45)}to{transform:scaleY(1.25)}}
+}
+body.night{background:#121830}
+.night header,.night .intro{color:#fff8ee}
+.night .hello{background:#ffe1bb;color:#192440}
+.night .card{background:#19243bf5;border-color:#596687;color:#fff8ee}
+.night .card p{color:#ccd4ed}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{background:#ece8fa;color:#403861;font:bold 13px monospace;border-radius:8px;padding:6px 9px}
+#tech a{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+#tech details:last-of-type{margin-bottom:10px}
+@media(max-width:360px){.contact{gap:10px}.contact .hello{padding:10px;font-size:13px}}
+.contact a:not(.hello):is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:500px){
+header{flex-direction:column;gap:12px}
+.contact{font-size:14px;flex-wrap:wrap;justify-content:center}
+}
+.hello{background:#142841;color:white;border-radius:40px;padding:13px 21px;font-size:15px;transition:transform .25s}
+.hello:hover{transform:translateY(-3px)}
+main{position:relative;flex:1;display:grid;align-content:center;justify-items:center;gap:44px;padding:52px 5% 12vh}
+.flight{position:absolute;top:-16px;width:100%;height:72px;overflow:hidden;pointer-events:none}
+.flight canvas{inset:50% auto auto 0;width:96px;height:auto;filter:drop-shadow(0 1px 2px #53264824);animation:fly 12s linear -3s infinite;animation-play-state:paused}
+.flight.easter-egg canvas{width:60px}
+.flight.moving canvas{animation-play-state:running}
+@keyframes fly{
+  from{transform:translate(-100%,-50%)}
+  to{transform:translate(100vw,-50%)}
+}
+@media(max-width:600px){
+  .flight{height:60px;top:-10px}
+  .flight canvas{width:72px;animation-duration:9s;animation-delay:-2s}
+  .flight.easter-egg canvas{width:48px}
+}
+.intro{text-align:center}
+.intro a{font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.intro a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+h1{font-size:clamp(52px,7.6vw,116px);letter-spacing:-.065em;margin:0;line-height:1}
+.intro p{max-width:58ch;font-size:clamp(16px,1.35vw,19px);margin:12px auto 0;line-height:1.5;text-wrap:balance}
+.intro .role{font-size:clamp(20px,2vw,28px);font-weight:700;letter-spacing:-.035em;line-height:1.2}
+.cohort{display:block;margin-top:12px;font-size:14px;font-weight:600;line-height:1.5;text-wrap:balance}
+.cards{width:min(920px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{position:relative;display:flex;flex-direction:column;background:#fffefaef;border:2px solid white;box-shadow:0 4px 0 #233d6017,0 14px 30px #27477212;border-radius:23px;padding:22px 24px 24px;transition:transform .35s,box-shadow .35s}
+.art{width:128px;height:94px;align-self:center;margin:0 0 20px;transition:transform .4s cubic-bezier(.2,.9,.35,1.6)}
+.card:is(:hover,:focus-visible){transform:translateY(-7px);box-shadow:0 5px 0 #233d6022,0 20px 35px #27477222}
+.card:is(:hover,:focus-visible) .art{transform:rotate(7deg) scale(1.1)}
+h2{margin:0;font-size:24px;letter-spacing:-1.2px}
+.card p{margin:7px 0 0;color:#4a5c70;font-size:15px;line-height:1.4}
+.cta{position:absolute;right:21px;bottom:51px;width:21px;transition:transform .3s}
+.card:hover .cta{transform:translate(3px,-3px)}
+footer{font:600 13px monospace;color:white;text-shadow:0 1px 3px #143338;padding-bottom:24px}
+footer time{white-space:nowrap}
+footer{padding-right:max(5%,92px);flex-wrap:wrap}
+@media(max-width:600px){footer{padding-right:5%;padding-bottom:76px}}
+@media(max-width:570px){
+  footer{flex-wrap:wrap;gap:10px;justify-content:center}
+  .scene-controls{justify-content:center}
+  .music{order:1}
+}
+@media(max-width:850px){
+.cards{grid-template-columns:1fr;max-width:430px;gap:13px}
+.card{display:grid;grid-template-columns:84px 1fr;align-items:center;padding:15px 40px 15px 12px;border-radius:18px}
+.art{width:76px;height:64px;grid-row:1/3;margin:0}
+h2{align-self:end;font-size:21px}.card p{align-self:start;margin:4px 0 0;font-size:14px}
+.cta{bottom:calc(50% - 12px);right:15px}
+main{gap:28px;padding-bottom:15vh}
+h1{font-size:clamp(36px,10.8vw,74px)}
+.intro p{max-width:340px;margin-top:12px}
+.logo{font-size:21px}.hello{padding:11px 16px}
+footer{font-size:11px}
+}
+@media(prefers-reduced-motion:no-preference){
+.intro,.cards{animation:arrive .65s backwards ease-out}.cards{animation-delay:.1s}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,23 @@
+# Local editor and backups
+/editor.html
+/editor.js
+/editor.css
+*.bak
+*backup*.json
+.env*
+Thumbs.db
+.DS_Store
+
+# Keep original uploads local. Only publish media used by the site.
+/media/*
+!/media/frames.png
+!/media/studio.png
+!/media/marine-drive.png
+!/media/sandhya.mp3
+!/media/frame-45828e90-d7cc-4393-84b0-aaa4f2480de4.png
+!/media/frame-2323faea-4931-4991-a8d2-5eb49da5d607.png
+!/media/frame-03b33e08-9550-4840-bba9-0e592f8f7aa3.jpg
+!/media/frame-d096b1b3-7f75-49a0-abc3-61413fe3a319.jpg
+!/media/after-850844a1-7b02-4cca-8391-654e9b205d16.mp4
+!/media/before-1ce01227-fecf-4fb9-9cb2-855683ff0b86.mp4
+!/media/*-web.mp4

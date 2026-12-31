@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margin Notes | Naman Sharma</title>
+  <meta name="description" content="Short pieces by Naman Sharma on life in Mumbai, editing video and learning to write software.">
+  <link rel="stylesheet" href="writing.css">
+<script defer src="content.js"></script>
+<script defer src="portfolio.js"></script>
+<script defer src="doot.js"></script>
+  <script defer src="music.js"></script>
+  <script defer src="writing.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <filter id="evening" color-interpolation-filters="sRGB">
+      <!-- Fade the white paper into the dark page, keeping the original ink. -->
+      <feColorMatrix values=".80 0 0 0 0  0 .82 0 0 0  0 0 .94 0 0  -3 -3 -3 8.88 0"/>
+    </filter>
+    <symbol id="personal" viewBox="0 0 40 40">
+      <circle cx="20" cy="14" r="7"/>
+      <path d="M3 23q4-4 8.5 0t8.5 0 8.5 0 8.5 0M3 30q4-4 8.5 0t8.5 0 8.5 0 8.5 0"/>
+    </symbol>
+    <symbol id="editing" viewBox="0 0 40 40">
+      <rect x="5" y="7" width="30" height="26" rx="3"/><path d="M5 13h30M5 27h30M12 7v6m8-6v6m8-6v6M12 27v6m8-6v6m8-6v6M17 16l7 4-7 4z"/>
+    </symbol>
+    <symbol id="tech" viewBox="0 0 40 40">
+      <path d="m13 12-9 8 9 8m14-16 9 8-9 8M23 7l-6 26"/>
+    </symbol>
+  </svg>
+  <header>
+    <a class="brand" href="index.html" aria-label="Naman.hq home">
+      <svg viewBox="0 0 32 30" aria-hidden="true"><path d="M16 8Q11 3 2 5v19q9-2 14 2 5-4 14-2V5q-9-2-14 3v18M6 10l6 1m-6 4 6 1m8-5 6-1m-6 6 6-1"/></svg>Naman.hq
+    </a>
+    <div class="controls">
+      <div class="music">
+        <button id="music-toggle" type="button" title="Sandhya · Kirtan-inspired lo-fi">
+          <svg viewBox="0 0 22 22" aria-hidden="true"><path d="M2 9v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>
+          <span id="music-label">Play lo-fi</span>
+        </button>
+        <input id="volume" aria-label="Music volume" type="range" value="30" hidden>
+        <audio id="soundtrack" src="media/sandhya.mp3" loop preload="none"></audio>
+      </div>
+      <button id="theme" type="button" aria-label="Night mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <a class="home" href="index.html">← Back to HQ</a>
+    </div>
+  </header>
+
+  <main>
+    <div id="journal" hidden>
+      <div class="cover">
+        <div>
+          <div class="byline">Writing by Naman Sharma</div>
+          <h1>Margin <em>Notes.</em></h1>
+          <p>A little of Mumbai, a little of what happens on my editing timeline, and the occasional rabbit hole in code.</p>
+          <a class="start" href="#streetlights">Start reading <span>→</span></a>
+        </div>
+        <img src="media/marine-drive.png" alt="Watercolour of a writer by the sea on Marine Drive, Mumbai, at sunset." width="1774" height="887">
+      </div>
+      <div class="toolbar">
+        <nav aria-label="Filter by topic">
+          <button aria-pressed="true">All notes</button>
+          <button aria-pressed="false">Personal</button>
+          <button aria-pressed="false">Editing</button>
+          <button aria-pressed="false">Tech</button>
+        </nav>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" placeholder="Search notes" aria-label="Search notes">
+        </label>
+      </div>
+      <div id="entries"></div>
+      <p id="empty" role="status" hidden>No matching notes. <button>Clear filters</button></p>
+    </div>
+
+    <div id="reader">
+      <div class="reading-bar" hidden>
+        <a href="#all">← All notes</a>
+        <button id="size" aria-pressed="false">Larger text</button>
+      </div>
+      <div class="reading-end" hidden>
+        <a id="reply">Reply by email ↗</a>
+        <a id="next"></a>
+      </div>
+    </div>
+  </main>
+  <footer><span>Naman Sharma · Mumbai, India</span><a href="index.html">← Back to HQ</a></footer>
+</body>
+</html>

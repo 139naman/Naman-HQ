@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en-IN" data-look="maximal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b0e">
+  <title>Video Editing by Naman Sharma | Reels &amp; Motion Graphics</title>
+  <meta name="description" content="Explore Naman Sharma’s video editing style and reel packages, from natural cuts and cinematic colour to animated captions and custom effects. Based in Mumbai.">
+  <link rel="preload" href="media/studio.png" as="image">
+  <link rel="stylesheet" href="editing.css">
+  <link rel="stylesheet" href="film.css">
+<script defer src="content.js"></script>
+<script defer src="portfolio.js"></script>
+<script defer src="doot.js"></script>
+  <script defer src="editing.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="symbols">
+    <defs>
+      <linearGradient id="ink" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#ff734e"/><stop offset=".28" stop-color="#ffbe79"/>
+        <stop offset=".56" stop-color="#ff537b"/><stop offset="1" stop-color="#c095ff"/>
+      </linearGradient>
+      <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#ff9779"/><stop offset=".37" stop-color="#ff4b7b"/>
+        <stop offset=".51" stop-color="#491242"/><stop offset=".66" stop-color="#9861ff"/>
+        <stop offset="1" stop-color="#eca6ff"/>
+      </linearGradient>
+      <path id="n-stroke" pathLength="1" fill="none" stroke="url(#ink)" stroke-width="18" stroke-linecap="round"
+            d="M20 100V27Q20 8 34 22L110 98Q124 112 124 93V20"/>
+      <path id="n-slash" pathLength="1" fill="none" stroke="url(#fold)" stroke-width="10" stroke-linecap="round"
+            d="M20 100Q20 115 35 99L109 21Q124 5 124 20"/>
+    </defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.6v16.8a1 1 0 0 0 1.5.88l13.4-8.4a1 1 0 0 0 0-1.76L7.5 2.72a1 1 0 0 0-1.5.88Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m11 5h-5V4M4 15h5v5m11-5h-5v5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 2v6m-3-3h6"/></symbol>
+  </svg>
+  <div class="opener" hidden>
+    <div class="signature" aria-hidden="true">
+      <svg viewBox="0 0 144 120">
+        <use href="#n-slash"/><use href="#n-stroke"/>
+      </svg>
+      <span>Naman Sharma</span>
+    </div>
+    <button type="button">Skip intro →</button>
+  </div>
+  <script>
+    if (!location.hash && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const opener = document.querySelector('.opener')
+      const listeners = new AbortController()
+      function finishIntro() {
+        opener.hidden = true
+        listeners.abort()
+      }
+      opener.hidden = false
+      opener.addEventListener('animationend', event => {
+        if (event.animationName === 'open-studio') finishIntro()
+      }, {signal:listeners.signal})
+      for (const event of ['pointerdown','keydown','scroll','click','hashchange']) {
+        window.addEventListener(event, finishIntro, {signal:listeners.signal})
+      }
+      setTimeout(finishIntro, 2800)
+    }
+  </script>
+  <a href="#main" class="skip">Skip to content</a>
+  <header id="top">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" aria-label="Naman.hq home">
+        <svg viewBox="0 0 144 120" aria-hidden="true"><use href="#n-slash"/><use href="#n-stroke"/></svg>Naman.hq
+      </a>
+      <nav aria-label="Editing portfolio">
+        <a href="#work">Work</a><a href="#packages">Packages</a><a href="#approach">Approach</a><a href="#tools">Toolkit</a>
+      </nav>
+      <a class="pill outline magnet" href="#contact">Let’s talk <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="portrait" aria-hidden="true"></div>
+      <div class="light" aria-hidden="true"></div>
+      <div class="wrap stage">
+        <div class="intro">
+          <div class="label byline">Naman Sharma <b>/</b> Video editor</div>
+          <h1>You won’t see the edit.<br><em>You’ll feel it.</em></h1>
+          <p>Clean cuts, cinematic colour and a feel for when to let a shot breathe. I edit to keep your audience in the story.</p>
+          <div class="actions">
+            <a class="pill solid magnet" href="#work"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Explore my work</a>
+            <a class="pill outline magnet" href="#packages">View packages <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="look-controls">
+          <div class="switch" role="group" aria-label="Page style">
+            <button type="button" data-style="minimal" aria-pressed="false"><svg class="icon" aria-hidden="true"><path d="M4 12h16"/></svg>Minimal</button>
+            <button type="button" data-style="maximal" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Maximal</button>
+          </div>
+          <button type="button" class="motion" aria-label="Pause background motion" title="Pause background motion"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="film" aria-hidden="true">
+      <div class="strip">
+        <div class="frames"></div>
+      </div>
+    </div>
+    <div class="ruler" aria-hidden="true"><div class="track"><i></i></div><span>00:00:00:00</span></div>
+    <section class="wrap block" id="work">
+      <div class="heading">
+        <div><div class="label">01 / Before &amp; after</div><h2>From this. <em>To this.</em></h2></div>
+        <p>Drag the divider to compare each cut. Press play to see how timing changes the feel.</p>
+      </div>
+      <div class="pair"></div>
+      <p class="preview-note" hidden>Concept previews made with AI-generated stills. The comparisons illustrate editing styles.</p>
+    </section>
+    <section class="wrap block" id="packages">
+      <div class="heading">
+        <div><div class="label">02 / Reel packages</div><h2>Pick your <em>edit.</em></h2></div>
+        <p>Starting prices are per reel. I’ll confirm the scope and final quote after seeing your footage.</p>
+      </div>
+      <div class="trio rates"></div>
+      <template id="plan-icons"><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 16h44M13 10v12m22-12v12"/></svg><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 19q11-24 22-5t22-5M2 26Q13 2 24 21t22-5"/></svg><svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 16h6l4-9 5 20L24 2l5 27 5-17 3 8 3-4h6"/></svg></template>
+      <p class="custom">Need a different length or style? <a href="mailto:139naman@gmail.com?subject=Custom%20editing%20project">Ask for a custom quote ↗</a></p>
+    </section>
+    <section class="wrap block approach" id="approach">
+      <div><div class="label">03 / Approach</div><h2>Behind <em>the cut.</em></h2></div>
+      <div class="principles">
+        <article><h3>Invisible by design</h3><p>A glance, a breath, a change in direction. I look for natural moments to cut so your viewer follows the action.</p></article>
+        <article><h3>Pacing with purpose</h3><p>I’ll tighten a slow opening, then hold a reaction for an extra beat if that’s where the story lands.</p></article>
+        <article><h3>Your vision sets the tone</h3><p>Send a reference or tell me how you want people to feel. I can keep it understated or build a sequence around bold effects.</p></article>
+      </div>
+    </section>
+    <section class="wrap block" id="tools">
+      <div class="label">04 / Creative toolkit</div>
+      <h2>In the <em>studio.</em></h2>
+      <div class="pair">
+        <article class="tool"><b aria-hidden="true">Pr</b><div><h3>Adobe Premiere Pro</h3><p>Story, pacing, colour grading and audio.</p></div></article>
+        <article class="tool"><b aria-hidden="true">Ae</b><div><h3>Adobe After Effects</h3><p>Motion graphics, transitions and compositing.</p></div></article>
+        <article class="tool resolve">
+          <b aria-hidden="true"><svg viewBox="0 0 64 64" width="88%" height="88%">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="#97b3be" stroke-width="2"/>
+            <defs><path id="petal" d="M32 30C27 30 19 21 23 14C27 7 37 7 41 14C45 21 37 30 32 30Z"/></defs>
+            <use href="#petal" fill="#5ad4fa"/>
+            <use href="#petal" transform="rotate(120 32 32)" fill="#ff6173"/>
+            <use href="#petal" transform="rotate(240 32 32)" fill="#ffcd50"/>
+          </svg></b>
+          <div><h3>DaVinci Resolve</h3><p>Colour correction, shot matching and cinematic grading.</p></div>
+        </article>
+        <article class="tool photoshop"><b aria-hidden="true">Ps</b><div><h3>Adobe Photoshop</h3><p>Thumbnails, retouching and custom graphics.</p></div></article>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="label">Naman Sharma &nbsp; / &nbsp; Mumbai, India</div>
+        <h2>Let’s make something<br><em>worth watching.</em></h2>
+        <a class="pill solid magnet" href="mailto:139naman@gmail.com?subject=Video%20editing%20project">139naman@gmail.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="index.html">← Back to HQ</a>
+    <div><a href="https://www.linkedin.com/in/139naman/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/139naman" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+  <template id="comparison">
+    <div class="player">
+      <div class="screen">
+        <div class="layer before"></div><div class="layer after"></div>
+        <span class="tag left">Before</span><span class="tag right">After</span>
+        <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+        <input type="range" class="split" min="0" max="100" value="46" aria-label="Before and after divider">
+      </div>
+      <div class="transport">
+        <button type="button" class="play" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+        <span class="elapsed">0:00</span>
+        <input type="range" class="seek" min="0" value="0" step="0.01" aria-label="Playback position">
+        <span class="length"></span>
+        <button type="button" class="full" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+      </div>
+      <div class="mix" hidden>
+        <button type="button" class="sound">Muted</button>
+        <label>Volume <input type="range" class="level" min="0" max="100" value="20"></label>
+        <span class="percent">20%</span>
+      </div>
+      <div class="status" role="status"></div>
+    </div>
+  </template>
+</body>
+</html>
