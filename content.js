@@ -94,29 +94,7 @@ window.hqContent = {
     }
   ],
   "apps": [],
-  "notes": [
-    {
-      "slug": "streetlights",
-      "title": "Before the streetlights come on",
-      "topic": "Personal",
-      "summary": "A few minutes on Marine Drive between daylight and dark.",
-      "body": "For a few minutes every evening, the sea is brighter than the sky.\n\nThere’s still a strip of orange on the water. The buildings across the bay have gone flat and blue, like somebody cut them out of a single sheet of paper. A man with a kettle walks past, tapping the side of it with a coin.\n\nOn a phone screen, this is the part you’d probably speed up. Clouds move. Headlights draw neat lines along the road. In three seconds, the whole necklace lights up.\n\nAt the seawall, you get to watch one stubborn streetlight take its time. The one to its left comes on. Then the one to its right. A few more farther down the curve.\n\nBy now you’re rooting for it.\n\nAnd when it finally flickers on, you’ve let your tea go cold."
-    },
-    {
-      "slug": "subtitle-breaks",
-      "title": "Where to break a subtitle",
-      "topic": "Editing",
-      "summary": "How moving one word changes the rhythm of a line.",
-      "body": "Read this out loud. Give the line break just a little air.\n\n> I didn’t say\nhe stole it.\n\nNow move one word up.\n\n> I didn’t say he\nstole it.\n\nThe first version gives the denial a beat of its own. In the second, “he” hangs at the end of the line. I’m already looking down for the verb while the speaker is still on the first line.\n\nThere’s a cut where I’d want exactly that hesitation. Maybe someone else stole it. Maybe the speaker is choosing who to blame.\n\nThat’s why I like to watch a captioned cut once with the sound off. If I hear the wrong pause in my head, sometimes all it takes to fix it is moving one word."
-    },
-    {
-      "slug": "one-more-guess",
-      "title": "One more guess",
-      "topic": "Tech",
-      "summary": "Why doubling a search can cost just one extra question.",
-      "body": "Pick a number from 1 to 100. I get seven guesses. Every time I’m wrong, you tell me whether to go higher or lower.\n\nI start at 50. Say you tell me to go higher. That leaves 51 through 100. I try 75. Lower? Now we’re down to 51 through 74.\n\nThat’s binary search. The part I like is what happens when you change the rules.\n\nMake it 1 to 200. How many guesses should I ask for?\n\n> Just one more.\n\nMy first guess is 100. If that misses, the bigger of the two remaining ranges has exactly 100 numbers. I’ve just bought my way back into the original game.\n\nSeven guesses for 100 numbers. Eight for 200. Nine for 400. Every extra guess buys me another doubling, as long as the answers tell me which half to keep."
-    }
-  ],
+  "notes": [],
   "filmstrip": [
     {
       "frame": "2",

@@ -2,6 +2,8 @@
 /editor.html
 /editor.js
 /editor.css
+/writing-preview.html
+/writing-drafts.js
 *.bak
 *backup*.json
 .env*

@@ -109,6 +109,7 @@
       return reply('Doot found these starting prices. Tap a package to see what’s included.\n\n'+data.packages.map(x=>x.title+' · '+x.price).join('\n'),['packages','samples'],'packages')
     }
     if (topic==='notes') {
+      if (!data.notes.length) return reply('Shhh… Naman’s still writing. Doot’s keeping the drafts safe until they’re ready!',['projects','samples'])
       const recent = data.notes.filter(x=>has(clean(x.topic)))
       const picks = (recent.length?recent:data.notes).slice(0,3)
       return reply(picks.length?'Doot bookmarked these for you.':'Doot is waiting for Naman’s next note.',[...picks.map(x=>'note:'+x.slug),'notes'],'notes')

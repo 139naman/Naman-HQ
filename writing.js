@@ -4,7 +4,6 @@ const reader = find('#reader')
 const journal = find('#journal')
 const entries = find('#entries')
 const topics = [...document.querySelectorAll('nav button')]
-const notes = [...reader.querySelectorAll('article')]
 const search = find('.search input')
 const pageTitle = document.title
 
@@ -19,6 +18,8 @@ theme.onclick = () => {
   setTheme(night)
   try { localStorage.setItem('scene', night ? 'night' : 'day') } catch {}
 }
+if (reader) {
+const notes = [...reader.querySelectorAll('article')]
 find('#size').onclick = event => {
   const large = reader.classList.toggle('large')
   event.currentTarget.setAttribute('aria-pressed', large)
@@ -81,3 +82,4 @@ find('.reading-bar').hidden = find('.reading-end').hidden = false
 addEventListener('hashchange', route)
 filter()
 route()
+}
