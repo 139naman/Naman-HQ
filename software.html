@@ -78,5 +78,34 @@
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
+<script>
+  // Observe after portfolio.js has populated the timeline and cards.
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    function reveal(items) {
+      const stagger = new Map()
+      for (const item of items) {
+        observer.unobserve(item)
+        const section = item.closest('section')
+        const delay = stagger.get(section) || 0
+        item.style.setProperty('--delay', delay + 'ms')
+        item.classList.add('arrive')
+        stagger.set(section, Math.min(delay + 65, 195))
+      }
+    }
+    const observer = new IntersectionObserver(entries => {
+      reveal(entries.filter(entry => entry.isIntersecting).map(entry => entry.target))
+    }, {rootMargin:'0px 0px 32px'})
+    const visible = []
+    document.querySelectorAll('section h2, #education li, section article, #apps .empty')
+      .forEach(item => {
+        // Start visible items before first paint so they don't flash before fading in.
+        const bounds = item.getBoundingClientRect()
+        if (bounds.top < innerHeight && bounds.bottom > 0) visible.push(item)
+        else observer.observe(item)
+      })
+    reveal(visible)
+  })
+</script>
 </body>
 </html>

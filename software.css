@@ -138,6 +138,24 @@ footer.wrap{padding-right:72px}
     100%{transform:translate(-8%,6%) rotate(-5deg) skewX(30deg) scale(1.18,.88)}
   }
   html{scroll-behavior:smooth}
-  article,.actions a{transition:transform .25s,box-shadow .25s}
-  article:hover,.actions a:hover{transform:translateY(-4px);box-shadow:0 12px 30px #102e6512}
+  @keyframes settle{
+    from{opacity:0;translate:0 14px}
+    to{opacity:1;translate:0 0}
+  }
+  .copy,.profile,.arrive{animation:settle .55s cubic-bezier(.2,.75,.25,1) var(--delay,0ms) backwards}
+  .profile{--delay:100ms}
+  .arrive:focus-within,.profile:focus-within,.copy:focus-within{animation-duration:0s;animation-delay:0s}
+  nav a{position:relative;transition:color .2s}
+  nav a:hover{text-decoration:none}
+  nav a::after{
+    content:"";position:absolute;inset:auto 0 -3px;height:2px;background:var(--blue);
+    transform:scaleX(0);transform-origin:left;transition:transform .22s ease-out
+  }
+  nav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+  article,.actions a{transition:transform .28s ease-out,box-shadow .28s ease-out}
+  #education li div+div::before{transition:transform .22s ease-out}
+  #education li:is(:hover,:focus-within) div+div::before{transform:scale(1.2)}
+  @media(hover:hover){
+    article:hover,.actions a:hover{transform:translateY(-3px);box-shadow:0 12px 30px #102e6512}
+  }
 }
