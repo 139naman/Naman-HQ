@@ -246,6 +246,23 @@ function updateMotion(){
   if(!paused&&!document.hidden)timer=setInterval(()=>{phase+=.16;draw()},160)
 }
 motion.onclick=()=>{paused=!paused;updateMotion()}
+const wallpaper=document.getElementById('wallpaper')
+const restoreHQ=document.getElementById('restore-hq')
+let previousScroll=0
+function setWallpaper(active){
+  if(active) previousScroll=window.scrollY
+  document.body.classList.toggle('wallpaper',active)
+  restoreHQ.hidden=!active
+  draw()
+  window.scrollTo(0,active?0:previousScroll)
+  const control=active?restoreHQ:wallpaper
+  control.focus({preventScroll:true,focusVisible:false})
+}
+wallpaper.onclick=()=>setWallpaper(true)
+restoreHQ.onclick=()=>setWallpaper(false)
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!restoreHQ.hidden)setWallpaper(false)
+})
 reduced.addEventListener('change',()=>{paused=reduced.matches;updateMotion()})
 document.addEventListener('visibilitychange',updateMotion)
 document.addEventListener('visibilitychange',checkScene)

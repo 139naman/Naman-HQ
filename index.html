@@ -74,10 +74,18 @@
   <div class="scene-controls">
     <button id="theme" type="button" aria-label="Switch to night">☾ Night</button>
     <button id="motion" type="button">Pause scenery</button>
+    <button id="wallpaper" type="button" title="Hide everything except the scenery">Wallpaper</button>
     <div class="music">
       <button id="music-toggle" type="button" aria-label="Play lo-fi music" title="Sandhya · Kirtan-inspired lo-fi">
         <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span id="music-label">Play lo-fi</span>
+      </button>
+      <button id="mute" type="button" aria-label="Mute lo-fi" title="Mute lo-fi" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3z"/>
+          <path class="sound" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+          <path class="silent" d="m16 9 6 6m0-6-6 6"/>
+        </svg>
       </button>
       <input id="volume" type="range" min="0" max="100" value="30" aria-label="Music volume" hidden>
       <audio id="soundtrack" src="media/sandhya.mp3" loop preload="none"></audio>
@@ -85,6 +93,12 @@
   </div>
   <time></time>
 </footer>
+<button id="restore-hq" type="button" aria-label="Show HQ" title="Show HQ (Esc)" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path d="M2 12Q12-4 22 12Q12 28 2 12Z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+</button>
 <script src="music.js"></script>
 <script>
 function route(){

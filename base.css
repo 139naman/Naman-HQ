@@ -19,6 +19,18 @@ header,footer{display:flex;align-items:center;justify-content:space-between;padd
 .music{background:#24233edb;border:1px solid #ffffff70;border-radius:22px}
 .scene-controls #music-toggle{border:none;background:transparent}
 .music:hover{background:#424065}
+.scene-controls #mute{border:0;padding:7px;background:transparent}
+#mute svg,#restore-hq svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#mute:hover{color:#ffcfab}
+#mute:not(.muted) .silent,#mute.muted .sound{display:none}
+body.wallpaper{height:100dvh;overflow:hidden}
+.wallpaper :is(header,footer,.skip,#doot),.wallpaper main>:not(.flight){display:none}
+.wallpaper main{padding:0;display:block}
+.wallpaper .flight{top:10%}
+button#restore-hq{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));padding:11px;color:white;background:#14192f85;border:1px solid #ffffff66;opacity:.42}
+#restore-hq svg{width:22px;height:22px}
+#restore-hq:is(:hover,:focus-visible){opacity:1}
+@media(prefers-reduced-motion:no-preference){#restore-hq{transition:opacity .25s}}
 #volume{width:76px;accent-color:#ffcfab;margin:0 12px 0 0;padding:0}
 .equalizer{display:flex;align-items:center;gap:2px;height:13px;color:#ffcfab}
 .equalizer i{width:2px;height:7px;background:currentColor}
